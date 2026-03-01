@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Accident</title>
+</head>
+<body>
+
+<h2>Add Accident Record</h2>
+
+<form method="post">
+    <input type="number" step="any" name="latitude" placeholder="Latitude" required><br><br>
+    <input type="number" step="any" name="longitude" placeholder="Longitude" required><br><br>
+
+    <select name="accident_severity" required>
+        <option value="Minor">Minor</option>
+        <option value="Serious">Serious</option>
+        <option value="Fatal">Fatal</option>
+    </select><br><br>
+
+    <button type="submit">Save Accident</button>
+</form>
+
+<a href="/admin">⬅ Back to Dashboard</a>
+
+</body>
+</html>

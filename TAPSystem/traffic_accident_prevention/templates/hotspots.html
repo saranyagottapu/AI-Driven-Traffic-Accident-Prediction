@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Accident Hotspots</title>
+    
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        #map {
+            height: 100vh;
+        }
+
+        /* 🔔 Warning Banner */
+        #warning {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: #c62828;
+            color: white;
+            padding: 12px;
+            text-align: center;
+            font-weight: bold;
+            display: none;
+            z-index: 1000;
+        }
+
+        .legend {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            background: white;
+            padding: 10px;
+            border-radius: 6px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.3);
+            font-size: 14px;
+            z-index: 500;
+        }
+    </style>
+</head>
+<body>
+
+<div id="warning">⚠️ You are entering a HIGH accident risk zone. Drive carefully!</div>
+
+<div id="map"></div>
+
+<div class="legend">
+    <b>Legend</b><br>
+    🔴 Accident Hotspot<br>
+    🔵 Your Location
+</div>
+
+<!-- Leaflet JS -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+/* ===============================
+   MAP INITIALIZATION
+   =============================== */
+const map = L.map("map").setView([16.5, 80.6], 7);
+
+L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    attribution: "© OpenStreetMap contributors"
+}).addTo(map);
+
+/* ===============================
+   LOAD HOTSPOTS
+   =============================== */
+let hotspots = [];
+
+fetch("/api/hotspots")
+    .then(res => res.json())
+    .then(data => {
+        hotspots = data;
+
+        data.forEach(h => {
+            L.circle([h.latitude, h.longitude], {
+                radius: 500,
+                color: "red",
+                fillOpacity: 0.35
+            }).addTo(map).bindPopup("🚨 Accident Hotspot");
+        });
+    });
+/* ===============================
+   DISTANCE FUNCTION
+   =============================== */
+function distance(lat1, lon1, lat2, lon2) {
+    const R = 6371000;
+    const dLat = (lat2 - lat1) * Math.PI / 180;
+    const dLon = (lon2 - lon1) * Math.PI / 180;
+
+    const a =
+        Math.sin(dLat/2) ** 2 +
+        Math.cos(lat1 * Math.PI/180) *
+        Math.cos(lat2 * Math.PI/180) *
+        Math.sin(dLon/2) ** 2;
+
+    return R * (2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
+}
+
+/* ===============================
+   LIVE LOCATION + GEOFENCE
+   =============================== */
+let userMarker = null;
+let insideHotspot = false;
+
+navigator.geolocation.watchPosition(
+    pos => {
+        const lat = pos.coords.latitude;
+        const lon = pos.coords.longitude;
+
+        if (!userMarker) {
+            userMarker = L.marker([lat, lon]).addTo(map)
+                .bindPopup("📍 You are here");
+        } else {
+            userMarker.setLatLng([lat, lon]);
+        }
+
+        map.setView([lat, lon], 13);
+
+        let nowInside = false;
+
+        hotspots.forEach(h => {
+            if (distance(lat, lon, h.latitude, h.longitude) <= 500) {
+                nowInside = true;
+            }
+        });
+
+        // Toggle banner
+        document.getElementById("warning").style.display =
+            nowInside ? "block" : "none";
+
+        insideHotspot = nowInside;
+    },
+    () => {
+        alert("❌ GPS access denied");
+    },
+    { enableHighAccuracy: true }
+);
+</script>
+
+</body>
+</html>

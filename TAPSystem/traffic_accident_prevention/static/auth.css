@@ -1,0 +1,212 @@
+/* ===============================
+   GLOBAL RESET
+================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ===============================
+   BODY
+================================= */
+body {
+    font-family: "Times New Roman", Times, serif;
+    min-height: 100vh;
+    background: #0a0f1f;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    color: #ffffff;
+    position: relative;
+}
+
+/* ===============================
+   ANIMATED GRID BACKGROUND
+================================= */
+body::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(0,255,255,0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,255,255,0.07) 1px, transparent 1px);
+    background-size: 40px 40px;
+    animation: gridMove 20s linear infinite;
+}
+
+@keyframes gridMove {
+    from { transform: translateY(0); }
+    to { transform: translateY(40px); }
+}
+
+/* ===============================
+   AUTH CARD
+================================= */
+.auth-wrapper {
+    width: 100%;
+    max-width: 420px;
+    padding: 50px 40px;
+    background: rgba(15, 23, 42, 0.65);
+    backdrop-filter: blur(25px);
+    border-radius: 20px;
+    border: 1px solid rgba(0, 255, 255, 0.2);
+    position: relative;
+    z-index: 2;
+    animation: fadeIn 1s ease;
+}
+
+/* ===============================
+   LOGO
+================================= */
+.brand-icon {
+    width: 70px;
+    height: 70px;
+    margin: 0 auto 25px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #00ffff, #8a2be2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow:
+        0 0 20px #00ffff,
+        0 0 40px #8a2be2;
+    animation: pulseNeon 2s infinite alternate;
+}
+
+.brand-icon i {
+    font-size: 26px;
+    color: #d8dce7;
+}
+
+/* ===============================
+   TITLE
+================================= */
+.auth-wrapper h2 {
+    text-align: center;
+    font-weight: 600;
+    margin-bottom: 35px;
+    letter-spacing: 1px;
+    color: #00ffff;
+    text-shadow: 0 0 8px #00ffff;
+}
+
+/* ===============================
+   INPUT FIELDS
+================================= */
+.form-control {
+    width: 100%;
+    padding: 14px 16px;
+    margin-bottom: 20px;
+    border-radius: 14px;
+    border: 1px solid rgba(0,255,255,0.3);
+    background: rgba(255,255,255,0.05);
+    color: #ffffff !important;     /* FORCE WHITE TEXT */
+    font-size: 15px;
+    transition: 0.3s ease;
+    caret-color: #00ffff;          /* Neon Cursor */
+}
+
+/* Placeholder */
+.form-control::placeholder {
+    color: rgba(0,255,255,0.5);
+}
+
+/* Focus */
+.form-control:focus {
+    outline: none;
+    border-color: #00ffff;
+    background: rgba(255,255,255,0.08);
+    box-shadow:
+        0 0 10px #00ffff,
+        0 0 20px rgba(0,255,255,0.4);
+    color: #ffffff !important;
+}
+
+/* Chrome Autofill Fix */
+input:-webkit-autofill,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:active {
+    -webkit-text-fill-color: #ffffff !important;
+    transition: background-color 5000s ease-in-out 0s;
+}
+
+/* ===============================
+   BUTTON
+================================= */
+.btn-login {
+    width: 100%;
+    padding: 14px;
+    border-radius: 14px;
+    border: none;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    background: linear-gradient(135deg, #00ffff, #8a2be2);
+    color: #0a0f1f;
+    transition: 0.3s ease;
+}
+
+.btn-login:hover {
+    transform: translateY(-3px);
+    box-shadow:
+        0 0 15px #00ffff,
+        0 0 30px #8a2be2;
+}
+
+.btn-login:active {
+    transform: scale(0.97);
+}
+
+/* ===============================
+   LINKS
+================================= */
+.auth-wrapper p {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+    color: rgba(255,255,255,0.7);
+}
+
+.auth-wrapper a {
+    color: #00ffff;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.auth-wrapper a:hover {
+    text-shadow: 0 0 8px #00ffff;
+}
+
+/* ===============================
+   ANIMATIONS
+================================= */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulseNeon {
+    from {
+        box-shadow:
+            0 0 15px #00ffff,
+            0 0 30px #8a2be2;
+    }
+    to {
+        box-shadow:
+            0 0 30px #00ffff,
+            0 0 60px #8a2be2;
+    }
+}
+
+/* ===============================
+   MOBILE RESPONSIVE
+================================= */
+@media (max-width: 500px) {
+    .auth-wrapper {
+        margin: 20px;
+        padding: 35px;
+    }
+}

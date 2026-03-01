@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+/* ===============================
+   GLOBAL RESET
+================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ===============================
+   BODY + ANIMATED GRID
+================================= */
+body {
+    font-family: "Segoe UI", sans-serif;
+    min-height: 100vh;
+    background: #0a0f1f;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 50px 20px;
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Animated Grid Background */
+body::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(0,255,255,0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,255,255,0.06) 1px, transparent 1px);
+    background-size: 50px 50px;
+    animation: gridMove 25s linear infinite;
+    z-index: 0;
+}
+
+@keyframes gridMove {
+    from { transform: translateY(0); }
+    to { transform: translateY(50px); }
+}
+
+/* ===============================
+   HEADER
+================================= */
+.top-bar {
+    width: 100%;
+    max-width: 1200px;
+    text-align: right;
+    font-size: 14px;
+    margin-bottom: 15px;
+    z-index: 2;
+}
+
+.top-bar a {
+    color: #00ffff;
+    text-decoration: none;
+}
+
+.top-bar a:hover {
+    text-shadow: 0 0 8px #00ffff;
+}
+
+h2 {
+    margin: 20px 0 50px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: #00ffff;
+    text-shadow: 0 0 10px #00ffff;
+    z-index: 2;
+}
+
+/* ===============================
+   CARD CONTAINER
+================================= */
+.card-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 40px;
+    width: 100%;
+    max-width: 1200px;
+    z-index: 2;
+}
+
+/* ===============================
+   CARD DESIGN
+================================= */
+.card {
+    text-decoration: none;
+    color: white;
+    padding: 60px 30px;
+    border-radius: 25px;
+    text-align: center;
+    font-size: 20px;
+    font-weight: 600;
+
+    background: rgba(15, 23, 42, 0.65);
+    backdrop-filter: blur(25px);
+    border: 1px solid rgba(0,255,255,0.25);
+
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+
+    animation: floatCard 6s ease-in-out infinite;
+}
+
+/* Floating animation */
+@keyframes floatCard {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+}
+
+/* Icon styling */
+.card span {
+    display: block;
+    font-size: 45px;
+    margin-bottom: 20px;
+}
+
+/* Neon Sweep Effect */
+.card::before {
+    content: "";
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(120deg, transparent, rgba(0,255,255,0.5), transparent);
+    transform: rotate(25deg);
+    top: -250%;
+    left: -250%;
+    transition: 0.8s;
+}
+
+.card:hover::before {
+    top: 250%;
+    left: 250%;
+}
+
+/* Hover Effect */
+.card:hover {
+    transform: translateY(-15px) scale(1.06);
+    box-shadow:
+        0 25px 60px rgba(0,0,0,0.5),
+        0 0 40px rgba(0,255,255,0.7);
+    border-color: #00ffff;
+}
+
+/* Click Effect */
+.card:active {
+    transform: scale(0.95);
+}
+
+/* ===============================
+   RESPONSIVE
+================================= */
+@media (max-width: 600px) {
+    .card {
+        padding: 45px 20px;
+        font-size: 17px;
+    }
+
+    .card span {
+        font-size: 38px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+    <div class="top-bar">
+        👤 Admin: <b>{{ user }}</b> |
+        <a href="/logout">Logout</a>
+    </div>
+
+    <h2>🛠️ Admin Dashboard</h2>
+
+    <div class="card-container">
+
+        <a href="/admin/add-accident" class="card">
+            <span>➕</span>
+            Add New Accident
+        </a>
+
+        <a href="/admin/recompute-hotspots" class="card">
+            <span>🔄</span>
+            Recompute Hotspots (DBSCAN)
+        </a>
+
+        <a href="/hotspots" class="card">
+            <span>🗺️</span>
+            View Accident Hotspots
+        </a>
+
+    </div>
+
+</body>
+</html>
